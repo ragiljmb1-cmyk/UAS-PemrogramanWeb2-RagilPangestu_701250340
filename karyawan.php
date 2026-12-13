@@ -33,13 +33,13 @@ class Karyawan
     {
         switch ($this->jabatan) {
             case "Manager":
-                return 8000000;
+                return 10000000;
             case "Supervisor":
-                return 6000000;
+                return 7000000;
             case "Staff":
-                return 4500000;
+                return 5500000;
             default:
-                return 3500000; // Operator
+                return 4000000; // Operator
         }
     }
 
@@ -56,7 +56,7 @@ class Karyawan
 
         // Rp200.000 per anak, maksimal 3 anak
         for ($i = 1; $i <= $this->jumlahAnak && $i <= 3; $i++) {
-            $tunjangan += 200000;
+            $tunjangan += 250000;
         }
 
         return $tunjangan;
