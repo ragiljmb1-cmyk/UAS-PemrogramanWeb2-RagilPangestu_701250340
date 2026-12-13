@@ -1,36 +1,33 @@
 <?php
 require_once "Karyawan.php";
 
-// Fungsi untuk mengubah angka menjadi format Rupiah
 function rupiah($angka)
 {
     return 'Rp ' . number_format($angka, 0, ",", ".");
 }
 
-// Nilai awal
 $daftarJabatan = ["Manager", "Supervisor", "Staff", "Operator"];
 $nama = "";
 $jabatan = "";
 $lamaKerja = 0;
 $jumlahAnak = 0;
-$errors = [];     // daftar pesan error
-$rincian = [];    // rincian slip gaji
-$hasil = null;    // object Karyawan (jika data valid)
+$errors = [];     
+$rincian = [];    
+$hasil = null;    
 
-// === INPUT: jalan saat form dikirim ===
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nama = trim($_POST["nama"] ?? "");
     $jabatan = $_POST["jabatan"] ?? "";
     $lamaKerja = $_POST["lama_kerja"] ?? 0;
     $jumlahAnak = $_POST["jumlah_anak"] ?? 0;
 
-    // === VALIDASI (if dan switch-case) ===
-    // Validasi 1: nama tidak boleh kosong
+    
     if ($nama == "") {
         $errors[] = "Nama tidak boleh kosong.";
     }
 
-    // Validasi 2: jabatan harus valid (switch-case)
+    
     switch ($jabatan) {
         case "Manager":
         case "Supervisor":
@@ -41,17 +38,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $errors[] = "Jabatan tidak valid.";
     }
 
-    // Validasi 3: lama kerja harus angka 0 - 40
+    
     if (!is_numeric($lamaKerja) || $lamaKerja < 0 || $lamaKerja > 40) {
         $errors[] = "Lama kerja harus angka 0 sampai 40.";
     }
 
-    // Validasi 4: jumlah anak harus angka 0 - 10
+    
     if (!is_numeric($jumlahAnak) || $jumlahAnak < 0 || $jumlahAnak > 7) {
         $errors[] = "Jumlah anak harus angka 0 sampai 10.";
     }
 
-    // === PROSES: jika tidak ada error, buat object dan hitung ===
+    
     if (count($errors) == 0) {
         $hasil = new Karyawan($nama, $jabatan, (int) $lamaKerja, (int) $jumlahAnak);
         $rincian = [
@@ -74,7 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <div class="container my-4">
     <h3 class="mb-4">Sistem Penggajian Karyawan</h3>
     <div class="row g-4">
-        <!-- FORM INPUT -->
+        
         <div class="col-md-5">
             <div class="card shadow-sm">
                 <div class="card-header fw-bold">Data Karyawan</div>
@@ -112,7 +109,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </div>
         </div>
 
-        <!-- OUTPUT -->
+       
         <div class="col-md-7">
             <?php if (count($errors) > 0): ?>
                 <div class="alert alert-danger">
