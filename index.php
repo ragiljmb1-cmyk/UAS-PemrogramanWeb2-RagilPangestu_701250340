@@ -47,7 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Validasi 4: jumlah anak harus angka 0 - 10
-    if (!is_numeric($jumlahAnak) || $jumlahAnak < 0 || $jumlahAnak > 10) {
+    if (!is_numeric($jumlahAnak) || $jumlahAnak < 0 || $jumlahAnak > 7) {
         $errors[] = "Jumlah anak harus angka 0 sampai 10.";
     }
 
